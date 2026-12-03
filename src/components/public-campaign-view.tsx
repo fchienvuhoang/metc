@@ -54,7 +54,31 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
 
   return (
     <div className={`${embedded ? "" : "min-h-screen"} bg-[#fff8fb] text-[#2d1726]`}>
-      <header
+      {embedded ? (
+        <header className="mx-auto max-w-6xl px-3 pb-1 pt-3 sm:px-6">
+          <h2 className="text-sm font-semibold leading-5 text-[#4a1838]">
+            <span className="mr-2 uppercase text-[#a3315f]">{data.code}</span>{data.name}
+          </h2>
+          <dl className="mt-2 grid grid-cols-3 gap-1.5 rounded-lg border border-[#edcddb] bg-white p-2 sm:p-3">
+            {[["Còn lại", data.balance], ["Đã hùn", data.income], ["Đã chi", data.expenses]].map(([label, value]) => (
+              <div key={label} className="min-w-0">
+                <dt className="text-[11px] text-[#75606e]">{label}</dt>
+                <dd className="mt-0.5 break-words text-xs font-bold tabular-nums text-[#4a1838] sm:text-sm">{money(Number(value))}</dd>
+              </div>
+            ))}
+          </dl>
+          {data.description || progress ? (
+            <details className="mt-2 text-xs text-[#75606e]">
+              <summary className="w-fit cursor-pointer py-1">Thông tin thiện pháp{progress ? ` · Đạt ${progress.percent.toLocaleString("vi-VN", { maximumFractionDigits: 1 })}% mục tiêu` : ""}</summary>
+              {data.description ? <p className="py-2 leading-5">{data.description}</p> : null}
+              {progress ? <div className="space-y-1 pb-2">
+                <p>Mục tiêu thành tựu: {money(data.targetAmount!)}</p>
+                <progress aria-label="Tiến độ thành tựu" max={100} value={progress.barPercent} className="h-2 w-full accent-[#a3315f]" />
+              </div> : null}
+            </details>
+          ) : null}
+        </header>
+      ) : <header
         className="public-campaign-hero relative isolate overflow-hidden border-b border-[#dba8bf] bg-[#f7eaf0]"
       >
         {!embedded ? <><Image
@@ -130,9 +154,9 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
             </section>
           </div>
         </div>
-      </header>
+      </header>}
 
-      <Main className="mx-auto max-w-6xl space-y-5 px-4 py-5 sm:px-6 sm:py-7">
+      <Main className={embedded ? "mx-auto max-w-6xl space-y-3 px-3 py-2 sm:px-6" : "mx-auto max-w-6xl space-y-5 px-4 py-5 sm:px-6 sm:py-7"}>
         {showMonthlyExpenses ? (
           <section className="rounded-lg border border-[#edcddb] bg-white p-3 shadow-[0_10px_30px_rgba(76,23,59,0.08)] sm:p-5">
             <div>
