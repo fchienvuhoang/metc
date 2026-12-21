@@ -78,56 +78,57 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
             </details>
           ) : null}
         </header>
-      ) : <header
-        className="public-campaign-hero relative isolate overflow-hidden border-b border-[#dba8bf] bg-[#f7eaf0]"
-      >
-        {!embedded ? <><Image
-          src="/assets/mettacitta-celestial-painted-mobile.jpg"
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 767px) 100vw, 1px"
-          className="object-cover object-top md:hidden"
-        />
-        <Image
-          src="/assets/mettacitta-celestial-painted.jpg"
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 768px) 100vw, 1px"
-          className="hidden object-cover object-center md:block"
-        />
-        <div className="absolute inset-0 bg-[#fff8fb]/35 sm:bg-[#fff8fb]/58" /></> : null}
-        <div className="relative z-10 mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-9 lg:py-12">
-          <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(360px,0.75fr)] lg:gap-10">
+      ) : <header className="border-b border-[#edcddb] bg-[#fffdfb]">
+        <div className="mx-auto flex max-w-6xl items-center gap-2.5 px-4 py-2 sm:px-6">
+          <BrandLogo className="h-10 w-10 sm:h-12 sm:w-12" priority />
+          <div>
+            <p className="text-sm font-semibold tracking-wide text-[#4a1838]">MettaCitta</p>
+            <p className="text-[11px] text-[#75606e]">Dāna puñña · Chung tay hùn phước</p>
+          </div>
+        </div>
+        <div className="relative isolate aspect-[2/1] overflow-hidden bg-[#f7eaf0] md:aspect-[4/1]">
+          <Image
+            src="/assets/mettacitta-celestial-painted-mobile.jpg"
+            alt="Chư thiên nam và nữ giữa mây lành"
+            fill
+            priority
+            sizes="(max-width: 767px) 100vw, 1px"
+            className="object-cover object-top md:hidden"
+          />
+          <Image
+            src="/assets/mettacitta-celestial-painted.jpg"
+            alt="Chư thiên nam và nữ giữa mây lành"
+            fill
+            priority
+            sizes="(min-width: 768px) 100vw, 1px"
+            className="hidden object-cover object-top md:block"
+          />
+        </div>
+        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
+          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-8">
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2.5">
-                {!embedded ? <BrandLogo className="h-20 w-20 sm:h-24 sm:w-24" priority /> : null}
-                <span className="rounded-md bg-[#4c173b] px-3 py-1.5 font-mono text-xs font-semibold text-white shadow-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-[#f5e6ed] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#863655]">
                   Thiện pháp {data.code}
                 </span>
-                <span className={`rounded-md border px-3 py-1.5 text-xs font-semibold ${statusClassNames[data.status]}`}>
+                <span className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${statusClassNames[data.status]}`}>
                   {statusLabels[data.status]}
                 </span>
               </div>
-
-              <p className="mt-6 text-xs font-bold uppercase text-[#a43d6a] sm:text-sm">
-                DĀNA PUÑÑA
-              </p>
-              <Heading className="mt-2 max-w-3xl break-words rounded-lg border border-white/70 bg-white/50 px-4 py-3 text-2xl font-bold leading-tight text-[#4a1838] shadow-[0_8px_22px_rgba(76,23,59,0.1)] backdrop-blur-sm sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:text-4xl sm:shadow-none sm:backdrop-blur-none">
+              <Heading className="mt-3 break-words text-2xl font-semibold leading-snug tracking-tight text-[#4a1838] sm:text-3xl">
                 {data.name}
               </Heading>
               {data.description ? (
-                <p className="mt-3 max-w-2xl whitespace-pre-wrap text-sm leading-6 text-[#624b59] sm:text-base">
+                <p className="mt-2 max-w-2xl whitespace-pre-wrap break-words text-sm leading-6 text-[#75606e]">
                   {data.description}
                 </p>
               ) : null}
             </div>
 
-            <section className="overflow-hidden rounded-lg border border-[#d79bb8] bg-white/95 shadow-lg shadow-[#4c173b]/12" aria-label="Tổng quan tịnh tài">
-              <div className="bg-[#4c173b] px-5 py-5 text-white sm:px-6">
+            <section className="overflow-hidden rounded-xl border border-[#edcddb] bg-white shadow-sm" aria-label="Tổng quan tịnh tài">
+              <div className="bg-[#4c173b] px-4 py-3 text-white sm:px-5">
                 <p className="text-xs font-semibold uppercase text-[#f2c5d8]">Tịnh tài hiện còn</p>
-                <p className="mt-2 break-words text-3xl font-bold leading-tight sm:text-4xl">{money(data.balance)}</p>
+                <p className="mt-1 break-words text-2xl font-semibold leading-tight tabular-nums sm:text-3xl">{money(data.balance)}</p>
               </div>
               <div className="grid grid-cols-2 divide-x divide-y divide-[#efd3df]">
                 <HeroStat label="Đã hùn phước" value={money(data.income)} tone="rose" />
@@ -138,7 +139,7 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
                 <span className="font-bold text-[#4a1838]">{data.transactionCount.toLocaleString("vi-VN")}</span>
               </div>
               {progress ? (
-                <div className="space-y-3 border-t border-[#efd3df] px-5 py-4">
+                <div className="space-y-2 border-t border-[#efd3df] px-4 py-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-[#4a1838]">
                     <span>Tiến độ thành tựu</span>
                     <span>{progress.percent.toLocaleString("vi-VN", { maximumFractionDigits: 1 })}%</span>
@@ -156,9 +157,9 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
         </div>
       </header>}
 
-      <Main className={embedded ? "mx-auto max-w-6xl space-y-3 px-3 py-2 sm:px-6" : "mx-auto max-w-6xl space-y-5 px-4 py-5 sm:px-6 sm:py-7"}>
+      <Main className={embedded ? "mx-auto max-w-6xl space-y-3 px-3 py-2 sm:px-6" : "mx-auto max-w-6xl space-y-4 px-4 py-4 sm:px-6 sm:py-5"}>
         {showMonthlyExpenses ? (
-          <section className="rounded-lg border border-[#edcddb] bg-white p-3 shadow-[0_10px_30px_rgba(76,23,59,0.08)] sm:p-5">
+          <section className="rounded-lg border border-[#edcddb] bg-white p-3 shadow-sm sm:p-5">
             <div>
               <h2 className="text-sm font-semibold text-zinc-950">Thống kê thu và chi theo tháng</h2>
               <p className="mt-1 text-xs text-zinc-500">Tổng tịnh tài thu vào và các khoản cúng dường trong từng tháng</p>
@@ -230,7 +231,7 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
           </section>
         ) : null}
 
-        <section className="rounded-lg border border-[#edcddb] bg-white p-3 shadow-[0_10px_30px_rgba(76,23,59,0.08)] sm:p-5">
+        <section className="rounded-lg border border-[#edcddb] bg-white p-3 shadow-sm sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#b63f70] text-white shadow-sm shadow-emerald-900/20">
@@ -248,13 +249,14 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
+                aria-label="Tìm theo phương danh hoặc nội dung"
                 placeholder="Tìm theo phương danh hoặc nội dung"
                 className="w-full rounded-lg border border-[#e4b2c8] bg-[#fffafd] py-2 pl-9 pr-3 text-sm outline-none transition focus:border-[#b63f70] focus:bg-white focus:ring-2 focus:ring-[#efd3df]"
               />
             </div>
           </div>
 
-          <div className="mt-5 space-y-3 xl:hidden">
+          <div className="mt-3 space-y-2 lg:hidden">
             {filteredTransactions.map((transaction, index) => (
               <PublicTransactionCard
                 key={transaction.id}
@@ -266,7 +268,7 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
             {filteredTransactions.length === 0 ? <EmptyState /> : null}
           </div>
 
-          <div className="mt-5 hidden overflow-hidden rounded-lg border border-[#edcddb] xl:block">
+          <div className="mt-3 hidden overflow-hidden rounded-lg border border-[#edcddb] lg:block">
             <div className="w-full">
               <table className="w-full table-fixed text-left text-sm">
                 <thead className="sticky top-0 z-10 bg-[#fff1f6] text-[11px] uppercase tracking-[0.1em] text-[#684e5b] shadow-sm">
@@ -323,8 +325,8 @@ function PublicTransactionCard({
   const meta = transactionMeta(transaction);
 
   return (
-    <article className="overflow-hidden rounded-lg border border-[#e8b8cc] bg-white shadow-[0_6px_18px_rgba(76,23,59,0.09)]">
-      <div className="flex items-center justify-between gap-3 bg-[#fff5f9] px-3 py-3">
+    <article className="overflow-hidden rounded-lg border border-[#e8b8cc] bg-white shadow-none">
+      <div className="flex items-center justify-between gap-3 bg-[#fff5f9] px-3 py-2">
         <div className="flex min-w-0 items-center gap-3">
           <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e4b2c8] bg-white text-xs font-semibold tabular-nums text-[#a3315f] shadow-sm">
             {index}
@@ -405,7 +407,7 @@ function GroupedContributionInline({ transaction }: { transaction: PublicCampaig
   const total = batch.entries.reduce((sum, entry) => sum + entry.amount, 0);
 
   return (
-    <section className="mt-3 overflow-hidden rounded-lg border border-[#e8b8cc] bg-white shadow-[0_6px_18px_rgba(76,23,59,0.09)]">
+    <section className="mt-3 overflow-hidden rounded-lg border border-[#e8b8cc] bg-white shadow-none">
       <div className="flex flex-wrap items-center justify-between gap-2 bg-[#fff1f6] px-3 py-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#b63f70] text-white shadow-sm ring-2 ring-white/80">
@@ -463,7 +465,7 @@ function TransactionDetailButton({
     <button
       type="button"
       onClick={onClick}
-      className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#e4b2c8] bg-[#fff8fb] px-3 py-1.5 text-xs font-semibold text-[#a3315f] shadow-sm transition hover:border-[#cf7da1] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#f8dce8]"
+      className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#e4b2c8] bg-[#fff8fb] px-3 py-1.5 text-xs font-semibold text-[#a3315f] shadow-sm transition hover:border-[#cf7da1] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#f8dce8]"
     >
       <Eye className="h-3.5 w-3.5" />
       {batch
