@@ -78,34 +78,21 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
             </details>
           ) : null}
         </header>
-      ) : <header className="border-b border-[#edcddb] bg-[#fffdfb]">
-        <div className="mx-auto flex max-w-6xl items-center gap-2.5 px-4 py-2 sm:px-6">
-          <BrandLogo className="h-10 w-10 sm:h-12 sm:w-12" priority />
-          <div>
-            <p className="text-sm font-semibold tracking-wide text-[#4a1838]">MettaCitta</p>
-            <p className="text-[11px] text-[#75606e]">Dāna puñña · Chung tay hùn phước</p>
+      ) : <header className="relative isolate overflow-hidden border-b border-[#edcddb] bg-[#fffaf5]">
+        <Image
+          src="/assets/mettacitta-celestial-painted.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="pointer-events-none hidden object-cover object-center lg:block"
+        />
+        <div className="relative mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:w-[56%] lg:max-w-4xl lg:px-0 lg:py-5">
+          <div className="mb-3 flex items-center gap-2">
+            <BrandLogo className="h-9 w-9" priority />
+            <p className="text-sm font-semibold text-[#4a1838]">MettaCitta <span className="ml-1 text-xs font-normal text-[#75606e]">· Dāna puñña</span></p>
           </div>
-        </div>
-        <div className="relative isolate aspect-[2/1] overflow-hidden bg-[#f7eaf0] md:aspect-[4/1]">
-          <Image
-            src="/assets/mettacitta-celestial-painted-mobile.jpg"
-            alt="Chư thiên nam và nữ giữa mây lành"
-            fill
-            priority
-            sizes="(max-width: 767px) 100vw, 1px"
-            className="object-cover object-top md:hidden"
-          />
-          <Image
-            src="/assets/mettacitta-celestial-painted.jpg"
-            alt="Chư thiên nam và nữ giữa mây lành"
-            fill
-            priority
-            sizes="(min-width: 768px) 100vw, 1px"
-            className="hidden object-cover object-top md:block"
-          />
-        </div>
-        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
-          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-8">
+          <div className="space-y-3">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-[#f5e6ed] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#863655]">
@@ -115,7 +102,7 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
                   {statusLabels[data.status]}
                 </span>
               </div>
-              <Heading className="mt-3 break-words text-2xl font-semibold leading-snug tracking-tight text-[#4a1838] sm:text-3xl">
+              <Heading className="mt-2 break-words text-xl font-semibold leading-snug tracking-tight text-[#4a1838] sm:text-2xl">
                 {data.name}
               </Heading>
               {data.description ? (
@@ -126,27 +113,26 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
             </div>
 
             <section className="overflow-hidden rounded-xl border border-[#edcddb] bg-white shadow-sm" aria-label="Tổng quan tịnh tài">
-              <div className="bg-[#4c173b] px-4 py-3 text-white sm:px-5">
-                <p className="text-xs font-semibold uppercase text-[#f2c5d8]">Tịnh tài hiện còn</p>
-                <p className="mt-1 break-words text-2xl font-semibold leading-tight tabular-nums sm:text-3xl">{money(data.balance)}</p>
-              </div>
-              <div className="grid grid-cols-2 divide-x divide-y divide-[#efd3df]">
+              <div className="grid grid-cols-3 divide-x divide-[#efd3df]">
+                <div className="min-w-0 bg-[#4c173b] px-3 py-3 text-white sm:px-4">
+                  <p className="text-[11px] text-[#f2c5d8]">Tịnh tài hiện còn</p>
+                  <p className="mt-1 break-words text-sm font-semibold tabular-nums sm:text-xl">{money(data.balance)}</p>
+                </div>
                 <HeroStat label="Đã hùn phước" value={money(data.income)} tone="rose" />
                 <HeroStat label="Đã cúng dường" value={money(data.expenses)} tone="amber" />
               </div>
-              <div className="flex justify-between border-t border-[#efd3df] bg-[#fffafd] px-5 py-3 text-xs text-[#75606e]">
+              <div className="flex justify-between border-t border-[#efd3df] px-3 py-2 text-xs text-[#75606e] sm:px-4">
                 <span>Lượt hùn phước</span>
-                <span className="font-bold text-[#4a1838]">{data.transactionCount.toLocaleString("vi-VN")}</span>
+                <span className="font-semibold text-[#4a1838]">{data.transactionCount.toLocaleString("vi-VN")}</span>
               </div>
               {progress ? (
-                <div className="space-y-2 border-t border-[#efd3df] px-4 py-3">
+                <div className="space-y-2 border-t border-[#efd3df] px-3 py-2 sm:px-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-[#4a1838]">
                     <span>Tiến độ thành tựu</span>
                     <span>{progress.percent.toLocaleString("vi-VN", { maximumFractionDigits: 1 })}%</span>
                   </div>
-                  <progress aria-label="Tiến độ thành tựu" aria-valuetext={`Đã hùn ${money(data.income)} trên mục tiêu ${money(data.targetAmount!)}`} max={100} value={progress.barPercent} className="block h-3 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:bg-[#f3dfe7] [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-[#a3315f] [&::-moz-progress-bar]:bg-[#a3315f]" />
-                  <dl className="space-y-2 text-sm">
-                    <div className="flex flex-wrap justify-between gap-2"><dt className="text-[#75606e]">Đã hùn được</dt><dd className="font-semibold tabular-nums text-[#a3315f]">{money(data.income)}</dd></div>
+                  <progress aria-label="Tiến độ thành tựu" aria-valuetext={`Đã hùn ${money(data.income)} trên mục tiêu ${money(data.targetAmount!)}`} max={100} value={progress.barPercent} className="block h-1.5 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:bg-[#f3dfe7] [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-[#a3315f] [&::-moz-progress-bar]:bg-[#a3315f]" />
+                  <dl className="text-xs">
                     <div className="flex flex-wrap justify-between gap-2"><dt className="text-[#75606e]">Mục tiêu thành tựu</dt><dd className="font-semibold tabular-nums text-[#4a1838]">{money(data.targetAmount!)}</dd></div>
                   </dl>
                   <p className="text-xs text-[#75606e]">{progress.remaining > 0 ? `Còn ${money(progress.remaining)} để đạt mục tiêu` : "Đã đạt mục tiêu thành tựu"}</p>
@@ -633,9 +619,9 @@ function HeroStat({ label, value, tone }: { label: string; value: string; tone: 
   const color = tone === "rose" ? "text-[#2d765b]" : "text-[#a93d68]";
 
   return (
-    <div className="min-w-0 bg-[#fffafd] px-4 py-3 sm:px-5 sm:py-4">
+    <div className="min-w-0 bg-[#fffafd] px-2 py-3 sm:px-4">
       <div className="text-xs text-stone-500">{label}</div>
-      <div className={`mt-1 text-sm font-semibold sm:text-base ${color}`}>{value}</div>
+      <div className={`mt-1 break-words text-sm font-semibold tabular-nums sm:text-xl ${color}`}>{value}</div>
     </div>
   );
 }
