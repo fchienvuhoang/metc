@@ -557,21 +557,20 @@ function Dashboard({ data, allowedWorkspaces }: { data: DashboardData; allowedWo
       ) : null}
       <div inert={isSwitchingWorkspace}>
       <header className="border-b border-zinc-200 bg-white">
-        <div className="mx-auto flex max-w-[1600px] flex-col gap-4 px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div className="mx-auto flex max-w-[1600px] flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div className="flex items-center gap-3">
-            <BrandLogo className="h-16 w-16" priority />
+            <BrandLogo className="h-10 w-10" priority />
             <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
               MettaCitta · {workspaceBankName(data.workspace)}
             </p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-normal text-zinc-950">
+            <h1 className="mt-0.5 text-lg font-semibold tracking-normal text-zinc-950">
               Quản lý thiện pháp và sao kê
             </h1>
             </div>
           </div>
-          <div className="flex flex-col gap-2">
-            <div className="rounded-xl border-2 border-indigo-200 bg-indigo-50 p-3">
-              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-indigo-800">Ngân hàng đang quản lý</p>
+          <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+            <div className="flex items-center gap-2">
               <div role="group" aria-label="Chuyển ngân hàng" className="flex gap-2">
                 {allowedWorkspaces.map((workspace) => (
                   <button
@@ -580,7 +579,7 @@ function Dashboard({ data, allowedWorkspaces }: { data: DashboardData; allowedWo
                     aria-pressed={workspace === data.workspace}
                     disabled={isSwitchingWorkspace || isWorkspaceBusy}
                     onClick={() => switchWorkspace(workspace)}
-                    className={`inline-flex flex-1 items-center justify-center gap-2 rounded-lg border-2 px-6 py-3 text-base font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${workspace === data.workspace
+                    className={`inline-flex flex-1 items-center justify-center gap-2 rounded-md border px-3 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${workspace === data.workspace
                       ? workspace === "BIDV" ? "border-teal-700 bg-teal-700 text-white shadow-md" : "border-indigo-700 bg-indigo-700 text-white shadow-md"
                       : "border-white bg-white text-zinc-600 hover:border-indigo-300 hover:text-indigo-800"}`}
                   >
@@ -589,9 +588,8 @@ function Dashboard({ data, allowedWorkspaces }: { data: DashboardData; allowedWo
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-xs text-indigo-800">Chỉ nhập sao kê {workspaceBankName(data.workspace)}. Dữ liệu hai ngân hàng được quản lý riêng.</p>
             </div>
-            <div className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
+            <div className="grid w-full grid-cols-2 gap-2 text-sm sm:w-auto sm:grid-cols-4">
               <HeaderStat label="Giao dịch" value={data.overview.transactionCount.toLocaleString("vi-VN")} />
               <HeaderStat label="Chưa phân loại" value={data.overview.unmatchedCount.toLocaleString("vi-VN")} />
               <HeaderStat
@@ -617,15 +615,34 @@ function Dashboard({ data, allowedWorkspaces }: { data: DashboardData; allowedWo
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1600px] space-y-5 px-4 py-5 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-[1600px] space-y-3 px-4 py-3 sm:px-6 lg:px-8">
         <StatusMessages message={message} error={error} />
 
-        <Panel>
-          <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs text-zinc-500">
+            {data.latestImport ? `Cập nhật sao kê: ${dateTime(data.latestImport.importedAt)}` : "Chưa có sao kê"}
+          </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setError(null);
+                  setCampaignModal({ mode: "create" });
+                }}
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-indigo-700 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-800"
+              >
+                <Plus className="h-4 w-4" />
+                Thêm thiện pháp
+              </button>
+        </div>
+
+        <details className="group rounded-md border border-zinc-200 bg-white px-4 py-2" open={isImporting || isImportingEmail || undefined}>
+          <summary className="cursor-pointer text-sm font-medium text-zinc-700">
+            Import sao kê <span className="ml-1 text-xs font-normal text-zinc-500">· {workspaceBankName(data.workspace)}</span>
+          </summary>
+          <div className="mt-3 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
             <div className="min-w-0 flex-1">
-              <PanelTitle icon={Upload} title="Import sao kê" />
-              <form className="mt-4 grid gap-3" onSubmit={handleImport}>
-                <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed border-zinc-300 bg-zinc-50 px-4 py-8 text-center hover:border-indigo-400 hover:bg-indigo-50/40">
+              <form className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end" onSubmit={handleImport}>
+                <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed border-zinc-300 bg-zinc-50 px-3 py-3 text-center hover:border-indigo-400 hover:bg-indigo-50/40">
                   <FileSpreadsheet className="h-8 w-8 text-indigo-600" />
                   <span className="text-sm font-medium text-zinc-800">Chọn file sao kê {workspaceBankName(data.workspace)}</span>
                   <span className="text-xs text-zinc-500">
@@ -694,17 +711,6 @@ function Dashboard({ data, allowedWorkspaces }: { data: DashboardData; allowedWo
                   {isImportingEmail ? "Đang đọc Gmail..." : "Đọc Gmail và import"}
                 </button>
               </div> : null}
-              <button
-                type="button"
-                onClick={() => {
-                  setError(null);
-                  setCampaignModal({ mode: "create" });
-                }}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-indigo-700 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-800"
-              >
-                <Plus className="h-4 w-4" />
-                Thêm thiện pháp
-              </button>
               {importResult ? (
                 <div className="rounded-md border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-800">
                   <div className="flex items-center gap-2 font-medium">
@@ -722,9 +728,9 @@ function Dashboard({ data, allowedWorkspaces }: { data: DashboardData; allowedWo
               ) : null}
             </div>
           </div>
-        </Panel>
+        </details>
 
-        <section className="space-y-5">
+        <section className="space-y-3">
           <div className="flex gap-2 rounded-md border border-zinc-200 bg-white p-1">
             <MainTabButton
               active={mainTab === "overview"}
