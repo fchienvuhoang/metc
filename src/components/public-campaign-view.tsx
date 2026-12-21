@@ -103,7 +103,7 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
           </div>
           <div className="space-y-3">
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="mx-auto flex w-fit max-w-[70%] flex-wrap items-center justify-center gap-1.5 lg:mx-0 lg:max-w-none lg:justify-start lg:gap-2">
                 <span className="rounded-full bg-[#f5e6ed] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#863655]">
                   Thiện pháp {data.code}
                 </span>
