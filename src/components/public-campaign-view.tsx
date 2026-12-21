@@ -2,7 +2,7 @@
 
 import { BrandLogo } from "@/components/brand-logo";
 
-import { Download, Eye, HeartHandshake, Loader2, Search, X } from "lucide-react";
+import { Download, HeartHandshake, Loader2, Search, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { downloadElementAsPng } from "@/lib/download-image";
@@ -80,6 +80,15 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
         </header>
       ) : <header className="relative isolate overflow-hidden border-b border-[#edcddb] bg-[#fffaf5]">
         <Image
+          src="/assets/mettacitta-celestial-painted-mobile.jpg"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 1023px) 100vw, 1px"
+          className="pointer-events-none object-cover object-top lg:hidden"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,250,245,0.15),rgba(255,250,245,0.8)_45%,#fffaf5_85%)] lg:hidden" />
+        <Image
           src="/assets/mettacitta-celestial-painted.jpg"
           alt=""
           fill
@@ -88,7 +97,7 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
           className="pointer-events-none hidden object-cover object-center lg:block"
         />
         <div className="relative mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:w-[56%] lg:max-w-4xl lg:px-0 lg:py-5">
-          <div className="mb-3 flex items-center gap-2">
+          <div className="mb-3 flex items-center justify-center gap-2 lg:justify-start">
             <BrandLogo className="h-9 w-9" priority />
             <p className="text-sm font-semibold text-[#4a1838]">MettaCitta <span className="ml-1 text-xs font-normal text-[#75606e]">· Dāna puñña</span></p>
           </div>
@@ -242,7 +251,7 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
             </div>
           </div>
 
-          <div className="mt-3 space-y-2 lg:hidden">
+          <div className="mt-3 divide-y divide-[#f3e7ed] lg:hidden">
             {filteredTransactions.map((transaction, index) => (
               <PublicTransactionCard
                 key={transaction.id}
@@ -254,16 +263,16 @@ export function PublicCampaignView({ data, embedded = false }: { data: PublicCam
             {filteredTransactions.length === 0 ? <EmptyState /> : null}
           </div>
 
-          <div className="mt-3 hidden overflow-hidden rounded-lg border border-[#edcddb] lg:block">
+          <div className="mt-3 hidden overflow-hidden border-t border-[#f3e7ed] lg:block">
             <div className="w-full">
               <table className="w-full table-fixed text-left text-sm">
-                <thead className="sticky top-0 z-10 bg-[#fff1f6] text-[11px] uppercase tracking-[0.1em] text-[#684e5b] shadow-sm">
+                <thead className="sticky top-0 z-10 bg-[#fffafd] text-xs text-[#75606e]">
                   <tr>
-                    <th className="w-16 px-3 py-3 text-center font-semibold">STT</th>
-                    <th className="w-32 px-3 py-3 font-semibold">Ngày</th>
+                    <th className="w-12 px-3 py-2.5 text-center font-semibold">STT</th>
+                    <th className="w-28 px-3 py-2.5 font-semibold">Ngày</th>
                     <th className="px-3 py-3 font-semibold">Phương danh thí chủ</th>
-                    <th className="w-40 px-3 py-3 font-semibold">Loại</th>
-                    <th className="w-40 px-3 py-3 text-right font-semibold">Tịnh tài</th>
+                    <th className="w-32 px-3 py-2.5 font-medium">Loại</th>
+                    <th className="w-36 px-3 py-2.5 text-right font-medium">Tịnh tài</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#f3dfe7]/70 bg-white">
@@ -311,34 +320,32 @@ function PublicTransactionCard({
   const meta = transactionMeta(transaction);
 
   return (
-    <article className="overflow-hidden rounded-lg border border-[#e8b8cc] bg-white shadow-none">
-      <div className="flex items-center justify-between gap-3 bg-[#fff5f9] px-3 py-2">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e4b2c8] bg-white text-xs font-semibold tabular-nums text-[#a3315f] shadow-sm">
-            {index}
-          </span>
-          <div className="min-w-0">
-            <div className="text-xs font-medium tabular-nums text-stone-500">{transactionDateTime(transaction.transactionDate)}</div>
-            <div className={`mt-1 inline-flex rounded-full border px-2 py-0.5 text-[11px] font-medium ${meta.className}`}>
-              {meta.label}
-            </div>
-          </div>
-        </div>
-        <div className={`whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-right text-sm font-bold tabular-nums shadow-sm ring-1 ring-inset ring-[#efd3df] ${meta.amountClassName}`}>
+    <article
+      role="button"
+      tabIndex={0}
+      aria-label={`Xem chi tiết giao dịch ${index}: ${redactPhoneNumbers(transaction.description)}`}
+      onClick={onViewDetail}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onViewDetail();
+        }
+      }}
+      className="cursor-pointer px-1 py-3 transition-colors hover:bg-[#fff8fb] focus-visible:rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3315f]"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-stone-500">
+        <span className="tabular-nums">{index}. <span className="ml-1">{transactionDateTime(transaction.transactionDate)}</span></span>
+        <span>{meta.label}</span>
+      </div>
+      <div className="mt-1 flex items-start justify-between gap-3">
+        <p className="min-w-0 whitespace-pre-wrap break-words text-sm font-medium leading-6 text-zinc-900">
+          {redactPhoneNumbers(transaction.description)}
+        </p>
+        <span className={`shrink-0 pt-0.5 text-sm font-semibold tabular-nums ${meta.amountClassName}`}>
           {money(meta.amount)}
-        </div>
+        </span>
       </div>
-      <p className="whitespace-pre-wrap break-words border-t border-[#efd3df] px-3 py-3 text-sm font-semibold leading-6 text-zinc-900">
-        {redactPhoneNumbers(transaction.description)}
-      </p>
-      {transaction.groupedContribution ? (
-        <div className="px-3 pb-1">
-          <GroupedContributionInline transaction={transaction} />
-        </div>
-      ) : null}
-      <div className="px-3 pb-3">
-        <TransactionDetailButton transaction={transaction} onClick={onViewDetail} />
-      </div>
+      <GroupedContributionInline transaction={transaction} />
     </article>
   );
 }
@@ -355,30 +362,30 @@ function PublicTransactionRow({
   const meta = transactionMeta(transaction);
 
   return (
-    <tr className="odd:bg-white even:bg-[#fff8fb] transition-colors hover:bg-[#fff1f6]">
-      <td className="px-3 py-3 text-center align-top">
-        <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e4b2c8] bg-white text-xs font-semibold tabular-nums text-[#a3315f] shadow-sm">
-          {index}
-        </span>
-      </td>
-      <td className="whitespace-nowrap px-3 py-3 align-top text-xs tabular-nums text-stone-500">{transactionDateTime(transaction.transactionDate)}</td>
-      <td className="min-w-0 px-3 py-3 align-top">
-        <div className="whitespace-pre-wrap break-words font-semibold leading-6 text-zinc-900">
-          {redactPhoneNumbers(transaction.description)}
+    <tr onClick={onViewDetail} className="cursor-pointer transition-colors hover:bg-[#fff8fb]">
+      <td className="px-3 py-2.5 text-center align-top text-xs tabular-nums text-stone-400">{index}</td>
+      <td className="whitespace-nowrap px-3 py-2.5 align-top text-xs leading-6 tabular-nums text-stone-500">{transactionDateTime(transaction.transactionDate)}</td>
+      <td className="min-w-0 px-3 py-2.5 align-top">
+        <div
+          role="button"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              onViewDetail();
+            }
+          }}
+          aria-label={`Xem chi tiết giao dịch ${index}: ${redactPhoneNumbers(transaction.description)}`}
+          className="block w-full rounded text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3315f]"
+        >
+          <span className="block whitespace-pre-wrap break-words font-medium leading-6 text-zinc-900 hover:text-[#a3315f]">
+            {redactPhoneNumbers(transaction.description)}
+          </span>
+          <GroupedContributionInline transaction={transaction} />
         </div>
-        <GroupedContributionInline transaction={transaction} />
-        <TransactionDetailButton transaction={transaction} onClick={onViewDetail} />
       </td>
-      <td className="whitespace-nowrap px-3 py-3 align-top">
-        <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-medium ${meta.className}`}>
-          {meta.label}
-        </span>
-      </td>
-      <td className="whitespace-nowrap px-3 py-3 text-right align-top">
-        <span className={`inline-flex rounded-full bg-[#fff5f9] px-2.5 py-1 text-sm font-bold tabular-nums ring-1 ring-inset ring-[#efd3df] ${meta.amountClassName}`}>
-          {money(meta.amount)}
-        </span>
-      </td>
+      <td className="whitespace-nowrap px-3 py-2.5 align-top text-xs leading-6 text-stone-500">{meta.label}</td>
+      <td className={`whitespace-nowrap px-3 py-2.5 text-right align-top font-semibold leading-6 tabular-nums ${meta.amountClassName}`}>{money(meta.amount)}</td>
     </tr>
   );
 }
@@ -393,12 +400,9 @@ function GroupedContributionInline({ transaction }: { transaction: PublicCampaig
   const total = batch.entries.reduce((sum, entry) => sum + entry.amount, 0);
 
   return (
-    <section className="mt-3 overflow-hidden rounded-lg border border-[#e8b8cc] bg-white shadow-none">
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#fff1f6] px-3 py-3">
+    <section className="mt-2 overflow-hidden rounded-lg border border-[#f0e2e9] bg-[#fffafd]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#b63f70] text-white shadow-sm ring-2 ring-white/80">
-            <HeartHandshake className="h-4 w-4" />
-          </span>
           <div className="min-w-0">
             <h3 className="text-sm font-semibold text-[#4a1838]">{batch.title}</h3>
             <p className="mt-0.5 text-[11px] text-[#a3315f]">
@@ -406,7 +410,7 @@ function GroupedContributionInline({ transaction }: { transaction: PublicCampaig
             </p>
           </div>
         </div>
-        <div className="rounded-lg border border-white/80 bg-white/80 px-2.5 py-1.5 text-right shadow-sm">
+        <div className="text-right">
           <div className="text-[9px] font-semibold uppercase tracking-wider text-stone-500">Tổng tịnh tài</div>
           <div className="mt-0.5 whitespace-nowrap text-xs font-bold tabular-nums text-[#a3315f] sm:text-sm">{money(total)}</div>
         </div>
@@ -420,44 +424,21 @@ function GroupedContributionInline({ transaction }: { transaction: PublicCampaig
 
       <div className="divide-y divide-[#f3dfe7]/70 border-t border-[#efd3df]">
         {batch.entries.map((entry, index) => (
-          <div key={entry.id} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-2 px-3 py-2.5 odd:bg-white even:bg-[#fff8fb]">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#e4b2c8] bg-white text-[11px] font-semibold tabular-nums text-[#a3315f] shadow-sm">
+          <div key={entry.id} className="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-start gap-2 px-3 py-2">
+            <span className="text-xs leading-5 tabular-nums text-stone-400">
               {index + 1}
             </span>
             <div className="min-w-0">
               <div className="break-words text-sm font-semibold leading-5 text-zinc-900">{redactPhoneNumbers(entry.donorName)}</div>
               {entry.note ? <div className="mt-1 text-xs leading-5 text-stone-500">{redactPhoneNumbers(entry.note)}</div> : null}
             </div>
-            <span className="whitespace-nowrap rounded-full bg-[#fff5f9] px-2 py-1 text-xs font-bold tabular-nums text-[#a3315f] ring-1 ring-inset ring-[#efd3df]">
+            <span className="whitespace-nowrap text-xs font-semibold leading-5 tabular-nums text-[#a3315f]">
               {money(entry.amount)}
             </span>
           </div>
         ))}
       </div>
     </section>
-  );
-}
-
-function TransactionDetailButton({
-  transaction,
-  onClick,
-}: {
-  transaction: PublicCampaignTransaction;
-  onClick: () => void;
-}) {
-  const batch = transaction.groupedContribution;
-
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#e4b2c8] bg-[#fff8fb] px-3 py-1.5 text-xs font-semibold text-[#a3315f] shadow-sm transition hover:border-[#cf7da1] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#f8dce8]"
-    >
-      <Eye className="h-3.5 w-3.5" />
-      {batch
-        ? `Xem chi tiết · ${batch.entries.length.toLocaleString("vi-VN")} người`
-        : "Xem chi tiết"}
-    </button>
   );
 }
 
