@@ -519,24 +519,24 @@ function PublicTransactionDetailModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="public-transaction-detail-title"
-        className="max-h-[92vh] w-full max-w-[420px] overflow-y-auto rounded-2xl border border-[#edcddb] bg-[#fffdf7] shadow-2xl"
-
+        className="max-h-[92vh] w-full max-w-[420px] overflow-y-auto rounded-2xl bg-cover bg-top shadow-2xl"
+        style={{ backgroundImage: "url('/transaction-devas-bg-v2.jpg')" }}
       >
-        <div className="relative bg-[#fff8fb] px-6 pb-6 pt-6 text-center text-[#4a1838]">
+        <div className="relative bg-gradient-to-b from-amber-50/10 to-amber-100/25 px-6 pb-8 pt-6 text-center text-amber-950">
           <button
             type="button"
             onClick={onClose}
             data-export-exclude="true"
             aria-label="Đóng chi tiết giao dịch"
-            className="absolute right-4 top-4 rounded-full bg-white p-1.5 text-[#624b59] shadow-sm hover:bg-[#612149]/30"
+            className="absolute right-4 top-4 rounded-full bg-amber-950/20 p-1.5 text-white shadow-sm hover:bg-amber-950/30"
           >
             <X className="h-5 w-5" />
           </button>
           <BrandLogo className="mx-auto h-20 w-20" />
-          <p id="public-transaction-detail-title" className="mt-3 text-sm font-semibold text-[#4a1838]">
+          <p id="public-transaction-detail-title" className="mt-3 text-sm font-semibold text-amber-950 drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
             Chi tiết giao dịch
           </p>
-          <p className="mt-1 text-3xl font-bold tracking-tight text-[#4a1838]">
+          <p className="mt-1 text-3xl font-bold tracking-tight text-amber-950 drop-shadow-[0_1px_1px_rgba(255,255,255,0.95)]">
             {money(meta.amount)}
           </p>
           <span className="mt-3 inline-flex rounded-full bg-white/65 px-3 py-1 text-xs font-semibold text-amber-950 shadow-sm backdrop-blur-[1px]">
@@ -544,7 +544,7 @@ function PublicTransactionDetailModal({
           </span>
         </div>
 
-        <div className="bg-white/75 px-6 py-5">
+        <div className="bg-amber-50/75 px-6 py-5">
           <dl className="space-y-4 text-sm">
             <PublicDetailRow label="Ngày giao dịch" value={transactionDateTime(transaction.transactionDate)} />
             <PublicDetailRow label="Mã giao dịch" value={transaction.transactionCode} mono />
@@ -581,7 +581,7 @@ function PublicTransactionDetailModal({
               type="button"
               onClick={downloadImage}
               disabled={isDownloading}
-              className="inline-flex items-center gap-2 rounded-full bg-[#4c173b] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#612149] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-full bg-amber-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-amber-950 disabled:opacity-60"
             >
               {isDownloading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
               {isDownloading ? "Đang tạo ảnh..." : "Tải ảnh"}
@@ -608,8 +608,8 @@ function PublicDetailRow({
 }) {
   if (highlighted) {
     return (
-      <div className="rounded-xl border-2 border-[#b63f70] bg-white/80 px-4 py-3 shadow-md shadow-amber-950/10 ring-1 ring-white/70">
-        <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#a3315f]">{label}</dt>
+      <div className="rounded-xl border-2 border-amber-500/45 bg-white/80 px-4 py-3 shadow-md shadow-amber-950/10 ring-1 ring-white/70">
+        <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-amber-800">{label}</dt>
         <dd className="mt-2 whitespace-pre-wrap break-words text-left text-base font-bold leading-7 text-amber-950">
           {value}
         </dd>
